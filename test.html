@@ -1,0 +1,24 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>小文件播放测试</title><style>body{background:#111;color:#eee;font-family:sans-serif;padding:16px;text-align:center}video{width:100%;max-width:640px;border-radius:8px;background:#000}button{background:#2d5aff;color:#fff;border:0;border-radius:8px;padding:10px 18px;font-size:14px;margin:8px}a{color:#8ab4ff;font-size:14px}#info{color:#e8c97a;font-size:14px;margin-top:10px;min-height:20px}</style></head><body>
+<h3>测试：0.64MB 小视频（镜1压缩版）</h3>
+<video id="v" controls playsinline webkit-playsinline></video>
+<div><button onclick="loadBlob()">▶ XHR加载播放</button><a id="dl" href="test_small.mp4" target="_blank">↗ 直接打开</a></div>
+<div id="info">先点 XHR 加载；不行点直接打开</div>
+<script>
+function loadBlob(){
+  var info=document.getElementById('info');
+  info.innerHTML='加载中…';
+  var xr=new XMLHttpRequest();
+  xr.open('GET','test_small.mp4',true);
+  xr.responseType='blob';
+  xr.onload=function(){
+    if(xr.status>=200&&xr.status<300){
+      document.getElementById('v').src=URL.createObjectURL(xr.response);
+      info.innerHTML='已加载 '+Math.round(xr.response.size/1024)+'KB';
+      var p=document.getElementById('v').play(); if(p&&p.catch)p.catch(function(e){info.innerHTML='play()失败: '+e.message;});
+    }else{ info.innerHTML='加载失败 HTTP '+xr.status; }
+  };
+  xr.onerror=function(){ info.innerHTML='网络错误'; };
+  xr.send();
+}
+</script>
+</body></html>
